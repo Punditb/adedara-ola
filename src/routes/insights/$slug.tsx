@@ -1,280 +1,186 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { SiteLayout, CTASection } from "@/components/site/Layout";
-import { CATS, POSTS } from "@/lib/insights";
-import {
-  Calendar,
-  Clock,
-  ArrowLeft,
-  ArrowRight,
-  BookOpen,
-  Layers,
-  Sparkles,
-} from "lucide-react";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { ArrowRight, Calendar, ChevronDown, Clock, Info, MessageCircle } from "lucide-react";
+import { SiteLayout, PageHero } from "@/components/site/Layout";
+import { ArticleTile } from "@/components/site/BrandTile";
+import { ArticleBody } from "@/components/site/ArticleBody";
+import { SERVICE_LINKS, fetchArticle, fetchRelated, formatDate, readingMinutes } from "@/lib/articles";
+import { SITE_ORIGIN } from "@/lib/site-config";
 
 export const Route = createFileRoute("/insights/$slug")({
-  component: InsightDetailPage,
+  loader: async ({ params }) => {
+    const article = await fetchArticle(params.slug);
+    if (!article) throw notFound();
+    const related = await fetchRelated(article, 3);
+    return { article, related };
+  },
+  head: ({ loaderData }) => {
+    const a = loaderData?.article;
+    if (!a) return { meta: [{ title: "Article | Adedara Ola & Co." }] };
+    const url = `${SITE_ORIGIN}/insights/${a.slug}`;
+    const title = a.seo_title || a.title;
+    const description = a.seo_description || a.excerpt;
+    return {
+      meta: [
+        { title: `${title} | Adedara Ola & Co.` },
+        { name: "description", content: description },
+        { property: "og:type", content: "article" },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:url", content: url },
+        ...(a.cover_image ? [{ property: "og:image", content: a.cover_image }] : []),
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: a.title,
+            description,
+            datePublished: a.published_at,
+            dateModified: a.updated_at,
+            mainEntityOfPage: url,
+            ...(a.cover_image ? { image: a.cover_image } : {}),
+            author: { "@type": "Organization", name: a.author },
+            publisher: { "@type": "Organization", name: "Adedara Ola & Co. Limited", url: SITE_ORIGIN },
+          }),
+        },
+      ],
+    };
+  },
+  component: ArticlePage,
 });
-import { ArticleTile } from "@/components/site/BrandTile";
 
-function slugify(text: string) {
-  return text
-    .toLowerCase()
-    .replace(/[^\w\s-]/g, "")
-    .replace(/\s+/g, "-");
-}
-
-function renderBoldText(text: string) {
-  return text.split(/(\*\*.*?\*\*)/g).map((part, index) => {
-    if (part.startsWith("**") && part.endsWith("**")) {
-      return (
-        <strong key={index} className="font-semibold text-navy">
-          {part.slice(2, -2)}
-        </strong>
-      );
-    }
-
-    return part;
-  });
-}
-
-function InsightDetailPage() {
-  const { slug } = Route.useParams();
-  const post = POSTS.find((p) => p.slug === slug);
-
-  if (!post) {
-    return (
-      <SiteLayout>
-        <section data-reveal className="container-x py-24">
-          <h1 className="text-3xl font-bold text-navy">Article not found</h1>
-          <Link to="/insights" className="mt-6 inline-block text-primary font-semibold">
-            Back to Insights
-          </Link>
-        </section>
-      </SiteLayout>
-    );
-  }
-
-  const headings = post.content.filter((block) => block.type === "heading");
-  const relatedPosts = POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
-  const articleCategories = CATS.filter((cat) => cat !== "All");
+function ArticlePage() {
+  const { article, related } = Route.useLoaderData();
+  const serviceLink = SERVICE_LINKS[article.related_service];
+  const shareUrl = `https://wa.me/?text=${encodeURIComponent(`${article.title} ${SITE_ORIGIN}/insights/${article.slug}`)}`;
 
   return (
     <SiteLayout>
-      <article>
-        <section className="relative overflow-hidden bg-gradient-to-br from-[var(--surface)] via-white to-background border-b border-border">
-          <div className="absolute inset-0 opacity-40 bg-[radial-gradient(circle_at_top_right,rgba(0,160,220,0.18),transparent_35%)]" />
+      <PageHero eyebrow={article.category} title={article.title} subtitle={article.excerpt} />
 
-          <div className="relative container-x py-14 md:py-24 max-w-5xl">
-            <div className="mb-8">
-              <Link
-                to="/insights"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary/80"
+      <article className="container-x max-w-3xl py-12 md:py-16">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
+          <span className="flex items-center gap-1.5">
+            <Calendar className="h-4 w-4" />
+            {formatDate(article.published_at)}
+          </span>
+          <span className="flex items-center gap-1.5">
+            <Clock className="h-4 w-4" />
+            {readingMinutes(article.body)} min read
+          </span>
+          {article.audience !== "Everyone" && <span>For {article.audience.toLowerCase()}</span>}
+          <span>By {article.author}</span>
+        </div>
+
+        {article.cover_image && (
+          <img
+            src={article.cover_image}
+            alt={article.cover_alt || article.title}
+            className="mt-8 w-full rounded-2xl object-cover"
+          />
+        )}
+
+        {article.key_takeaways.length > 0 && (
+          <div className="mt-8 rounded-2xl border border-border bg-[var(--surface)] p-6">
+            <p className="font-display font-semibold text-navy">Key takeaways</p>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-secondary">
+              {article.key_takeaways.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <div className="mt-10">
+          <ArticleBody body={article.body} />
+        </div>
+
+        {article.faqs.length > 0 && (
+          <section className="mt-12">
+            <h2 className="font-display text-2xl font-bold text-navy">Common questions</h2>
+            <div className="mt-4 divide-y divide-border rounded-2xl border border-border bg-white px-6">
+              {article.faqs.map((faq) => (
+                <details key={faq.question} className="py-4">
+                  <summary className="flex cursor-pointer items-center justify-between gap-4 font-semibold text-navy">
+                    {faq.question}
+                    <ChevronDown className="h-5 w-5 shrink-0 text-primary" />
+                  </summary>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <div className="mt-12 rounded-2xl bg-navy p-8 text-white">
+          <p className="font-display text-xl font-semibold">Need help with this?</p>
+          <p className="mt-2 text-white/75">
+            Talk to us about your own situation. Your first consultation is free.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link
+              to="/book-consultation"
+              className="inline-flex items-center gap-2 rounded-md bg-white px-5 py-3 font-semibold text-navy transition-colors hover:bg-sky-soft"
+            >
+              Book a free consultation <ArrowRight className="h-4 w-4" />
+            </Link>
+            {serviceLink && (
+              <a
+                href={serviceLink}
+                className="inline-flex items-center gap-2 rounded-md border border-white/40 px-5 py-3 font-semibold text-white transition-colors hover:bg-white/10"
               >
-                <ArrowLeft className="h-4 w-4" />
-                Back to Insights
-              </Link>
-            </div>
-
-            <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-primary">
-              <Sparkles className="h-3.5 w-3.5" />
-              {post.tag}
-            </div>
-
-            <h1 className="mt-6 text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-navy max-w-4xl">
-              {post.title}
-            </h1>
-
-            <p className="mt-6 text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
-              {post.excerpt}
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-              <span className="font-semibold text-navy">{post.author}</span>
-              <span className="hidden sm:inline">•</span>
-              <span className="flex items-center gap-1.5">
-                <Calendar className="h-4 w-4" />
-                {post.date}
-              </span>
-              <span className="hidden sm:inline">•</span>
-              <span className="flex items-center gap-1.5">
-                <Clock className="h-4 w-4" />
-                {post.readTime}
-              </span>
-            </div>
+                {article.related_service === "None" ? "Our services" : `About ${article.related_service}`}
+              </a>
+            )}
+            <a
+              href={shareUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-md border border-white/40 px-5 py-3 font-semibold text-white transition-colors hover:bg-white/10"
+            >
+              <MessageCircle className="h-4 w-4" /> Share on WhatsApp
+            </a>
           </div>
-        </section>
+        </div>
 
-        <section className="container-x py-10 md:py-16">
-          <div className="grid lg:grid-cols-[1fr_320px] gap-10 items-start">
-            <div>
-              <div className="relative aspect-[16/8] overflow-hidden rounded-2xl border border-border shadow-[var(--shadow-card)]">
-                <ArticleTile tag={post.tag} large />
-              </div>
-
-              <div className="mt-10 rounded-2xl bg-white border border-border p-6 md:p-10 shadow-sm">
-                <div className="max-w-3xl">
-                  {post.content.map((block, index) => {
-                    if (block.type === "heading") {
-                      const id = slugify(block.text);
-
-                      return (
-                        <h2
-                          key={index}
-                          id={id}
-                          className="scroll-mt-28 mt-10 first:mt-0 text-2xl md:text-3xl font-bold text-navy leading-tight"
-                        >
-                          {block.text}
-                        </h2>
-                      );
-                    }
-
-                    if (block.type === "subheading") {
-                      return (
-                        <h3
-                          key={index}
-                          className="mt-8 text-xl md:text-2xl font-bold text-navy leading-tight"
-                        >
-                          {block.text}
-                        </h3>
-                      );
-                    }
-
-                    if (block.type === "list") {
-                      return (
-                        <ul key={index} className="mt-5 space-y-3">
-                          {block.items.map((item) => (
-                            <li
-                              key={item}
-                              className="flex gap-3 text-muted-foreground leading-relaxed"
-                            >
-                              <span className="mt-2 h-2 w-2 rounded-full bg-primary shrink-0" />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      );
-                    }
-
-                    if (block.type === "numbered-list") {
-                      return (
-                        <ol key={index} className="mt-5 space-y-3 list-decimal pl-6 text-muted-foreground">
-                          {block.items.map((item) => (
-                            <li key={item} className="leading-relaxed pl-2">
-                              {item}
-                            </li>
-                          ))}
-                        </ol>
-                      );
-                    }
-
-                    return (
-                      <p
-                        key={index}
-                        className="mt-5 text-[17px] text-muted-foreground leading-8"
-                      >
-                        {renderBoldText(block.text)}
-                      </p>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-
-            <aside className="space-y-6 lg:sticky lg:top-28">
-              {headings.length > 0 && (
-                <div className="rounded-2xl bg-white border border-border p-6 shadow-sm">
-                  <div className="flex items-center gap-2 text-navy font-display font-semibold">
-                    <BookOpen className="h-5 w-5 text-primary" />
-                    In this article
-                  </div>
-
-                  <div className="mt-4 space-y-3">
-                    {headings.map((heading) => (
-                      <a
-                        key={heading.text}
-                        href={`#${slugify(heading.text)}`}
-                        className="block text-sm text-muted-foreground hover:text-primary transition-colors"
-                      >
-                        {heading.text}
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              <div className="rounded-2xl bg-[var(--surface)] border border-border p-6">
-                <div className="flex items-center gap-2 text-navy font-display font-semibold">
-                  <Layers className="h-5 w-5 text-primary" />
-                  Categories
-                </div>
-
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {articleCategories.map((cat) => (
-                    <Link
-                      key={cat}
-                      to="/insights"
-                      className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${post.tag === cat
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-white text-secondary hover:text-primary"
-                        }`}
-                    >
-                      {cat}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              <div className="rounded-2xl bg-[var(--navy)] text-white p-6">
-                <p className="eyebrow text-primary">Need Guidance?</p>
-                <h3 className="mt-3 font-display text-xl font-bold">
-                  Discuss Your Real Estate Decision
-                </h3>
-                <p className="mt-3 text-sm text-white/70 leading-relaxed">
-                  Speak with our team about planning, development, investment,
-                  approvals, or property strategy.
-                </p>
-                <Link
-                  to="/book-consultation"
-                  className="mt-5 inline-flex w-full items-center justify-center rounded-md bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground hover:bg-navy"
-                >
-                  Book Consultation
-                </Link>
-              </div>
-
-              {relatedPosts.length > 0 && (
-                <div className="rounded-2xl bg-white border border-border p-6 shadow-sm">
-                  <h3 className="font-display font-semibold text-navy">
-                    More Insights
-                  </h3>
-
-                  <div className="mt-4 space-y-4">
-                    {relatedPosts.map((item) => (
-                      <Link
-                        key={item.slug}
-                        to="/insights/$slug"
-                        params={{ slug: item.slug }}
-                        className="group block border-b border-border last:border-0 pb-4 last:pb-0"
-                      >
-                        <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-                          {item.tag}
-                        </p>
-                        <h4 className="mt-1 text-sm font-semibold text-navy group-hover:text-primary transition-colors">
-                          {item.title}
-                        </h4>
-                        <span className="mt-2 inline-flex items-center gap-1 text-xs text-muted-foreground">
-                          Read article <ArrowRight className="h-3 w-3" />
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </aside>
-          </div>
-        </section>
+        <p className="mt-6 flex items-start gap-2 text-xs text-muted-foreground">
+          <Info className="mt-0.5 h-4 w-4 shrink-0" />
+          This article is general information, not legal, financial or valuation advice. Always confirm requirements for your own property with the relevant office or a qualified professional.
+        </p>
       </article>
 
-      <CTASection />
+      {related.length > 0 && (
+        <section className="bg-[var(--surface)] py-14 md:py-16">
+          <div className="container-x">
+            <h2 className="font-display text-2xl font-bold text-navy">Keep reading</h2>
+            <div className="mt-8 grid gap-6 md:grid-cols-3">
+              {related.map((post) => (
+                <Link
+                  key={post.slug}
+                  to="/insights/$slug"
+                  params={{ slug: post.slug }}
+                  className="group overflow-hidden rounded-xl border border-border bg-white transition-all hover:shadow-[var(--shadow-card)]"
+                >
+                  <div className="relative aspect-[16/8] overflow-hidden">
+                    {post.cover_image ? (
+                      <img src={post.cover_image} alt={post.cover_alt || post.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                    ) : (
+                      <ArticleTile tag={post.category} />
+                    )}
+                  </div>
+                  <div className="p-5">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-primary">{post.category}</span>
+                    <h3 className="mt-1.5 font-display font-semibold leading-snug text-navy">{post.title}</h3>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </SiteLayout>
   );
 }

@@ -18,12 +18,13 @@ import {
 } from "lucide-react";
 import { SiteLayout, CTASection } from "@/components/site/Layout";
 import { ArticleTile, AboutPanel } from "@/components/site/BrandTile";
-import { getLatestPosts } from "@/lib/insights";
+import { fetchLatestArticles, formatDate, type ArticleSummary } from "@/lib/articles";
 import { Testimonials } from "@/components/site/Testimonials";
 import { sortUserPlugins } from "vite";
 import { PROJECTS, imageUrl } from "@/lib/projects";
 
 export const Route = createFileRoute("/")({
+  loader: async () => ({ articles: await fetchLatestArticles(3) }),
   head: () => ({
     meta: [
       { title: "Adedara Ola & Co. — Real Estate Development & Consultancy in Lagos" },
@@ -151,6 +152,7 @@ const WHY = [
 ];
 
 function HomePage() {
+  const { articles } = Route.useLoaderData();
   return (
     <SiteLayout>
       <Hero />
@@ -162,7 +164,7 @@ function HomePage() {
       <WhyUs />
       <AssociatesBand />
       <CorporateFramework />
-      <Insights />
+      <Insights articles={articles} />
       <CTASection />
     </SiteLayout>
   );
@@ -508,8 +510,8 @@ function CorporateFramework() {
   );
 }
 
-function Insights() {
-  const posts = getLatestPosts(3);
+function Insights({ articles }: { articles: ArticleSummary[] }) {
+  if (articles.length === 0) return null;
 
   return (
     <section data-reveal className="bg-[var(--surface)] py-20 md:py-28">
@@ -518,7 +520,7 @@ function Insights() {
           <div className="max-w-2xl">
             <span className="eyebrow">Insights</span>
             <h2 className="mt-3 text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
-              Thought Leadership for Real Estate Decision-Makers
+              Straight Answers for Landowners and Investors
             </h2>
           </div>
 
@@ -528,7 +530,7 @@ function Insights() {
         </div>
 
         <div className="grid md:grid-cols-3 gap-6">
-          {posts.map((post) => (
+          {articles.map((post) => (
             <Link
               key={post.slug}
               to="/insights/$slug"
@@ -536,18 +538,22 @@ function Insights() {
               className="group rounded-xl bg-white border border-border overflow-hidden hover:shadow-[var(--shadow-card)] transition-all"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
-                <ArticleTile tag={post.tag} />
+                {post.cover_image ? (
+                  <img src={post.cover_image} alt={post.cover_alt || post.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                ) : (
+                  <ArticleTile tag={post.category} />
+                )}
               </div>
 
               <div className="p-6">
-                <span className="text-xs font-semibold text-primary uppercase tracking-wider">{post.tag}</span>
+                <span className="text-xs font-semibold text-primary uppercase tracking-wider">{post.category}</span>
                 <h3 className="mt-2 font-display font-semibold text-navy text-lg leading-snug">{post.title}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{post.excerpt}</p>
 
                 <div className="mt-4 flex items-center justify-between text-xs text-muted-foreground">
                   <span className="flex items-center gap-1.5">
                     <Calendar className="h-3.5 w-3.5" />
-                    {post.date}
+                    {formatDate(post.published_at)}
                   </span>
                   <span className="flex items-center gap-1 text-primary font-semibold">
                     Read <ArrowRight className="h-3.5 w-3.5" />
