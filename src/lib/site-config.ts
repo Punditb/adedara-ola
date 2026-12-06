@@ -13,3 +13,5 @@ export const COMING_SOON_HEAD = {
     { name: "robots", content: "noindex, nofollow" },
   ],
 };
+
+export const SITE_ORIGIN = "https://adedaraolaandco.com";

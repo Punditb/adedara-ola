@@ -2,13 +2,13 @@ import type { ComponentType } from "react";
 import { Building2, Check, HardHat, Landmark, Scale, TrendingUp, Wrench } from "lucide-react";
 
 const TAG_ICONS: Record<string, ComponentType<{ className?: string }>> = {
-  "Real Estate Development": Building2,
-  "Real Estate Economics": TrendingUp,
-  "Property Investment": Landmark,
-  Construction: HardHat,
-  "Market Analysis": TrendingUp,
-  "Regulatory Updates": Scale,
-  "Property Maintenance": Wrench,
+  "Land & Titles": Landmark,
+  "Approvals & Compliance": Scale,
+  "Investing": TrendingUp,
+  "Building & Construction": HardHat,
+  "Property Management": Wrench,
+  "Market & Economics": TrendingUp,
+  "Company News": Building2,
 };
 
 const TILE_BACKGROUND =

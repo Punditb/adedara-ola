@@ -1,3 +1,4 @@
+import { fetchArticles } from "@/lib/articles";
 import { createFileRoute } from "@tanstack/react-router";
 import type { } from "@tanstack/react-start";
 import { PAGE_VISIBLE } from "@/lib/site-config";
@@ -36,7 +37,12 @@ export const Route = createFileRoute("/sitemap.xml")({
           ...(PAGE_VISIBLE.investors ? [] : ["/investors"]),
           ...(PAGE_VISIBLE.properties ? [] : ["/properties"]),
         ];
-        const entries = allEntries.filter((e) => !hiddenPaths.includes(e.path));
+        const articleEntries: SitemapEntry[] = (await fetchArticles()).map((article) => ({
+          path: `/insights/${article.slug}`,
+          changefreq: "monthly",
+          priority: "0.6",
+        }));
+        const entries = [...allEntries, ...articleEntries].filter((e) => !hiddenPaths.includes(e.path));
 
         const urls = entries.map(
           (e) =>

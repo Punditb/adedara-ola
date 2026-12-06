@@ -20,6 +20,7 @@ import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as PropertiesRouteImport } from './routes/properties'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AssociatesIndexRouteImport } from './routes/associates/index'
 import { Route as AssociatesStage2RouteImport } from './routes/associates/stage-2'
 import { Route as InsightsIndexRouteImport } from './routes/insights/index'
@@ -82,6 +83,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AssociatesIndexRoute = AssociatesIndexRouteImport.update({
   id: '/associates/',
   path: '/associates/',
@@ -128,6 +134,7 @@ export interface FileRoutesByFullPath {
   '/associates/stage-2': typeof AssociatesStage2Route
   '/insights/$slug': typeof InsightsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/admin/': typeof AdminIndexRoute
   '/associates/': typeof AssociatesIndexRoute
   '/insights/': typeof InsightsIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -146,6 +153,7 @@ export interface FileRoutesByTo {
   '/associates/stage-2': typeof AssociatesStage2Route
   '/insights/$slug': typeof InsightsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/admin': typeof AdminIndexRoute
   '/associates': typeof AssociatesIndexRoute
   '/insights': typeof InsightsIndexRoute
   '/services': typeof ServicesIndexRoute
@@ -166,6 +174,7 @@ export interface FileRoutesById {
   '/associates/stage-2': typeof AssociatesStage2Route
   '/insights/$slug': typeof InsightsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/admin/': typeof AdminIndexRoute
   '/associates/': typeof AssociatesIndexRoute
   '/insights/': typeof InsightsIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -187,6 +196,7 @@ export interface FileRouteTypes {
     | '/associates/stage-2'
     | '/insights/$slug'
     | '/services/$slug'
+    | '/admin/'
     | '/associates/'
     | '/insights/'
     | '/services/'
@@ -205,6 +215,7 @@ export interface FileRouteTypes {
     | '/associates/stage-2'
     | '/insights/$slug'
     | '/services/$slug'
+    | '/admin'
     | '/associates'
     | '/insights'
     | '/services'
@@ -224,6 +235,7 @@ export interface FileRouteTypes {
     | '/associates/stage-2'
     | '/insights/$slug'
     | '/services/$slug'
+    | '/admin/'
     | '/associates/'
     | '/insights/'
     | '/services/'
@@ -243,6 +255,7 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   AssociatesStage2Route: typeof AssociatesStage2Route
   ServicesSlugRoute: typeof ServicesSlugRoute
+  AdminIndexRoute: typeof AdminIndexRoute
   AssociatesIndexRoute: typeof AssociatesIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
 }
@@ -326,6 +339,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/associates/': {
       id: '/associates/'
       path: '/associates'
@@ -399,6 +419,7 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   AssociatesStage2Route: AssociatesStage2Route,
   ServicesSlugRoute: ServicesSlugRoute,
+  AdminIndexRoute: AdminIndexRoute,
   AssociatesIndexRoute: AssociatesIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
 }

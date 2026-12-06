@@ -4,15 +4,18 @@ import { ArrowRight, CheckCircle2, ChevronDown } from "lucide-react";
 import { SiteLayout, PageHero, CTASection } from "@/components/site/Layout";
 import { ArticleTile } from "@/components/site/BrandTile";
 import { getServiceDetail } from "@/lib/services";
-import { getLatestPosts } from "@/lib/insights";
+import { fetchArticlesByService } from "@/lib/articles";
 import { imageUrl } from "@/lib/projects";
 
 export const Route = createFileRoute("/services/$slug")({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
     const service = getServiceDetail(params.slug);
     if (!service) throw notFound();
-    return { service };
+    const related = await fetchArticlesByService(service.title, 2);
+    return { service, related };
   },
+
+
   head: ({ loaderData }) => {
     const s = loaderData?.service;
     if (!s) return { meta: [{ title: "Service | Adedara Ola & Co." }] };
@@ -31,11 +34,8 @@ export const Route = createFileRoute("/services/$slug")({
 });
 
 function ServiceDetailPage() {
-  const { service } = Route.useLoaderData();
+  const { service, related } = Route.useLoaderData();
   const Icon = service.icon;
-  const related = getLatestPosts(10)
-    .filter((post) => service.relatedTags.includes(post.tag))
-    .slice(0, 2);
 
   return (
     <SiteLayout>
@@ -158,10 +158,10 @@ function ServiceDetailPage() {
                 className="group overflow-hidden rounded-xl border border-border bg-white transition-all hover:shadow-[var(--shadow-card)]"
               >
                 <div className="relative aspect-[16/7] overflow-hidden">
-                  <ArticleTile tag={post.tag} />
+                  <ArticleTile tag={post.category} />
                 </div>
                 <div className="p-6">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-primary">{post.tag}</span>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-primary">{post.category}</span>
                   <h3 className="mt-2 font-display text-lg font-semibold leading-snug text-navy">{post.title}</h3>
                   <p className="mt-2 text-sm text-muted-foreground">{post.excerpt}</p>
                 </div>

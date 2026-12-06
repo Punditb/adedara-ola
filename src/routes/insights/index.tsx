@@ -1,16 +1,21 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { ArrowRight, Calendar } from "lucide-react";
 import { SiteLayout, PageHero, CTASection } from "@/components/site/Layout";
-import { Calendar, ArrowRight } from "lucide-react";
-import { CATS, getSortedPosts } from "@/lib/insights";
+import { ArticleTile } from "@/components/site/BrandTile";
+import { fetchArticles, formatDate } from "@/lib/articles";
 
 export const Route = createFileRoute("/insights/")({
+  loader: async () => ({ articles: await fetchArticles() }),
   head: () => ({
     meta: [
-      { title: "Insights — Real Estate Market Analysis & Investment | Adedara Ola & Co." },
-      { name: "description", content: "Thought leadership on Nigerian real estate: market trends, investment strategy, construction, regulatory updates and property maintenance." },
-      { property: "og:title", content: "Insights — Adedara Ola & Co." },
-      { property: "og:description", content: "Real estate market analysis and investment thinking from Lagos." },
+      { title: "Insights | Land, Approvals, Building and Investing in Lagos | Adedara Ola & Co." },
+      {
+        name: "description",
+        content:
+          "Clear, practical guides for landowners and investors in Lagos: land documents, building approvals, construction costs and property returns.",
+      },
+      { property: "og:title", content: "Insights | Adedara Ola & Co." },
       { property: "og:url", content: "/insights" },
     ],
     links: [{ rel: "canonical", href: "/insights" }],
@@ -18,56 +23,89 @@ export const Route = createFileRoute("/insights/")({
   component: InsightsPage,
 });
 
-
 function InsightsPage() {
-  const [cat, setCat] = useState<(typeof CATS)[number]>("All");
-  const sortedPosts = getSortedPosts();
-  const list = cat === "All" ? sortedPosts : sortedPosts.filter((p) => p.tag === cat);
+  const { articles } = Route.useLoaderData();
+  const [active, setActive] = useState("All");
+  const categories = ["All", ...Array.from(new Set(articles.map((article) => article.category)))];
+  const shown = active === "All" ? articles : articles.filter((article) => article.category === active);
+
   return (
     <SiteLayout>
       <PageHero
         eyebrow="Insights"
-        title="Thought Leadership for Real Estate Decision-Makers"
-        subtitle="Discover profitable real estate trends, market insights, and essential updates from industry leaders and policy makers."
+        title="Straight Answers for Landowners and Investors"
+        subtitle="Practical guides on land documents, building approvals, construction and property returns, written from real experience in Lagos."
       />
 
-      <section data-reveal className="container-x py-12 md:py-16">
-        <div className="flex flex-wrap gap-2 mb-10">
-          {CATS.map((c) => (
-            <button
-              key={c}
-              onClick={() => setCat(c)}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${cat === c ? "bg-primary text-primary-foreground" : "bg-muted text-secondary hover:bg-muted/70"
-                }`}
-            >
-              {c}
-            </button>
-          ))}
-        </div>
+      <section className="container-x py-12 md:py-16">
+        {articles.length === 0 ? (
+          <p className="text-muted-foreground">New articles are on the way.</p>
+        ) : (
+          <>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter articles by category">
+              {categories.map((category) => (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setActive(category)}
+                  aria-pressed={active === category}
+                  className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
+                    active === category
+                      ? "border-navy bg-navy text-white"
+                      : "border-border bg-white text-secondary hover:border-primary hover:text-navy"
+                  }`}
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {list.map((p, i) => (
-            <Link
-              key={p.slug}
-              to="/insights/$slug"
-              params={{ slug: p.slug }}
-              className="group rounded-xl bg-white border border-border overflow-hidden hover:shadow-[var(--shadow-card)] transition-all"
-            >
-              <div className="relative aspect-[4/3] overflow-hidden">
-                <img src={p.img} alt={p.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-700" width={1024} height={768} />
-              </div>
-              <div className="p-6">
-                <span className="text-xs font-semibold text-primary uppercase tracking-wider">{p.tag}</span>
-                <h3 className="mt-2 font-display font-semibold text-navy text-lg leading-snug">{p.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{p.excerpt}</p>
-                <div className="mt-4 flex items-center justify-between text-xs text-muted-foreground">
-                  <span className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" /> {p.date}</span>
-                  <span className="flex items-center gap-1 text-primary font-semibold">Read <ArrowRight className="h-3.5 w-3.5" /></span>
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
+            <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {shown.map((post) => (
+                <Link
+                  key={post.slug}
+                  to="/insights/$slug"
+                  params={{ slug: post.slug }}
+                  className="group overflow-hidden rounded-xl border border-border bg-white transition-all hover:shadow-[var(--shadow-card)]"
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    {post.cover_image ? (
+                      <img
+                        src={post.cover_image}
+                        alt={post.cover_alt || post.title}
+                        loading="lazy"
+                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    ) : (
+                      <ArticleTile tag={post.category} />
+                    )}
+                  </div>
+                  <div className="p-6">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-primary">{post.category}</span>
+                      {post.audience !== "Everyone" && (
+                        <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-secondary">
+                          For {post.audience.toLowerCase()}
+                        </span>
+                      )}
+                    </div>
+                    <h2 className="mt-2 font-display text-lg font-semibold leading-snug text-navy">{post.title}</h2>
+                    <p className="mt-2 text-sm text-muted-foreground">{post.excerpt}</p>
+                    <div className="mt-4 flex items-center justify-between text-xs text-muted-foreground">
+                      <span className="flex items-center gap-1.5">
+                        <Calendar className="h-3.5 w-3.5" />
+                        {formatDate(post.published_at)}
+                      </span>
+                      <span className="flex items-center gap-1 font-semibold text-primary">
+                        Read <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </>
+        )}
       </section>
 
       <CTASection />
