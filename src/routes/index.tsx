@@ -38,9 +38,9 @@ export const Route = createFileRoute("/")({
         property: "og:description",
         content: "Strategic planning, Real Estate Economics, construction and property management across Nigeria.",
       },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: "https://adedaraolaandco.com/" },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: "https://adedaraolaandco.com/" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -60,6 +60,14 @@ export const Route = createFileRoute("/")({
           telephone: "+234-703-808-8610",
           email: "info@adedaraolaandco.com",
           foundingDate: "2022",
+          url: "https://adedaraolaandco.com",
+          logo: "https://adedaraolaandco.com/logo.png",
+          image: "https://adedaraolaandco.com/og-default.jpg",
+          areaServed: { "@type": "AdministrativeArea", name: "Lagos, Nigeria" },
+          sameAs: [
+            "https://www.instagram.com/adedaraolaandco1",
+            "https://www.tiktok.com/@adedara.ola.co.rea",
+          ],
           slogan: "....value driven by excellence",
           identifier: "RC 7192962",
           openingHoursSpecification: [

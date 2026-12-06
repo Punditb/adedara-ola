@@ -8,7 +8,7 @@ const supabase = createClient(
 
 const SITE_URL =
     process.env.VERCEL_ENV === "production" || !process.env.VERCEL_URL
-        ? "https://www.adedaraolaandco.com"
+        ? "https://adedaraolaandco.com"
         : `https://${process.env.VERCEL_URL}`;
 const SIGN_OFF = "Kind regards,\nAdedara Ola & Co.\nassociates@adedaraolaandco.com";
 

@@ -10,9 +10,9 @@ export const Route = createFileRoute("/terms")({
         content: "The terms for using the Adedara Ola & Co. website, booking consultations and applying as an associate.",
       },
       { property: "og:title", content: "Terms of Use | Adedara Ola & Co." },
-      { property: "og:url", content: "/terms" },
+      { property: "og:url", content: "https://adedaraolaandco.com/terms" },
     ],
-    links: [{ rel: "canonical", href: "/terms" }],
+    links: [{ rel: "canonical", href: "https://adedaraolaandco.com/terms" }],
   }),
   component: TermsPage,
 });

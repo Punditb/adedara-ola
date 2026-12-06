@@ -13,9 +13,9 @@ export const Route = createFileRoute("/associates/")({
           "Architects, engineers, surveyors, tradespeople and other property professionals can apply to join the Adedara Ola & Co. Real Estate Associate Platform.",
       },
       { property: "og:title", content: "Join the Real Estate Associate Platform | Adedara Ola & Co." },
-      { property: "og:url", content: "/associates" },
+      { property: "og:url", content: "https://adedaraolaandco.com/associates" },
     ],
-    links: [{ rel: "canonical", href: "/associates" }],
+    links: [{ rel: "canonical", href: "https://adedaraolaandco.com/associates" }],
   }),
   component: AssociatesPage,
 });

@@ -11,7 +11,7 @@ const resend = new Resend(process.env.RESEND_API_KEY || "");
 
 const SITE_URL =
     process.env.VERCEL_ENV === "production" || !process.env.VERCEL_URL
-        ? "https://www.adedaraolaandco.com"
+        ? "https://adedaraolaandco.com"
         : `https://${process.env.VERCEL_URL}`;
 const CEO_EMAIL = process.env.CONTACT_RECEIVER_EMAIL || "";
 const BUCKET = "associate-uploads";

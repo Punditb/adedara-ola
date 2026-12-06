@@ -14,9 +14,9 @@ export const Route = createFileRoute("/projects")({
           "See our projects: The MELON Apartments in Akowonjo, a 17-unit apartment building in Oshodi, and a proposed church auditorium in Sanya, from Adedara Ola & Co.",
       },
       { property: "og:title", content: "Projects | Adedara Ola & Co." },
-      { property: "og:url", content: "/projects" },
+      { property: "og:url", content: "https://adedaraolaandco.com/projects" },
     ],
-    links: [{ rel: "canonical", href: "/projects" }],
+    links: [{ rel: "canonical", href: "https://adedaraolaandco.com/projects" }],
   }),
   component: ProjectsPage,
 });

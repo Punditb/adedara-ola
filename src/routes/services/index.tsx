@@ -11,9 +11,9 @@ export const Route = createFileRoute("/services/")({
       { name: "description", content: "Project planning, construction, refurbishment, real estate economics, building approvals and property maintenance across Lagos and Nigeria." },
       { property: "og:title", content: "Services — Adedara Ola & Co." },
       { property: "og:description", content: "Full-spectrum real estate services from planning to property management." },
-      { property: "og:url", content: "/services" },
+      { property: "og:url", content: "https://adedaraolaandco.com/services" },
     ],
-    links: [{ rel: "canonical", href: "/services" }],
+    links: [{ rel: "canonical", href: "https://adedaraolaandco.com/services" }],
   }),
   component: ServicesPage,
 });
