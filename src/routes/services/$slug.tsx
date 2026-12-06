@@ -25,9 +25,9 @@ export const Route = createFileRoute("/services/$slug")({
         { name: "description", content: s.metaDescription },
         { property: "og:title", content: `${s.title} | Adedara Ola & Co.` },
         { property: "og:description", content: s.summary },
-        { property: "og:url", content: `/services/${s.slug}` },
+        { property: "og:url", content: `https://adedaraolaandco.com/services/${s.slug}` },
       ],
-      links: [{ rel: "canonical", href: `/services/${s.slug}` }],
+      links: [{ rel: "canonical", href: `https://adedaraolaandco.com/services/${s.slug}` }],
     };
   },
   component: ServiceDetailPage,

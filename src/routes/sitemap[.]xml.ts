@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type { } from "@tanstack/react-start";
 import { PAGE_VISIBLE } from "@/lib/site-config";
 
-const BASE_URL = "";
+const BASE_URL = "https://adedaraolaandco.com";
 
 interface SitemapEntry {
   path: string;

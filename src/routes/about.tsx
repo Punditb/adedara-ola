@@ -17,9 +17,9 @@ export const Route = createFileRoute("/about")({
         property: "og:description",
         content: "Real estate development, project planning and property consultancy in Lagos.",
       },
-      { property: "og:url", content: "/about" },
+      { property: "og:url", content: "https://adedaraolaandco.com/about" },
     ],
-    links: [{ rel: "canonical", href: "/about" }],
+    links: [{ rel: "canonical", href: "https://adedaraolaandco.com/about" }],
   }),
   component: AboutPage,
 });

@@ -10,9 +10,9 @@ export const Route = createFileRoute("/privacy")({
         content: "How Adedara Ola & Co. Limited collects, uses and protects your personal data.",
       },
       { property: "og:title", content: "Privacy Policy | Adedara Ola & Co." },
-      { property: "og:url", content: "/privacy" },
+      { property: "og:url", content: "https://adedaraolaandco.com/privacy" },
     ],
-    links: [{ rel: "canonical", href: "/privacy" }],
+    links: [{ rel: "canonical", href: "https://adedaraolaandco.com/privacy" }],
   }),
   component: PrivacyPage,
 });

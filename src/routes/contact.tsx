@@ -10,9 +10,9 @@ export const Route = createFileRoute("/contact")({
       { name: "description", content: "Reach Adedara Ola & Co. at 42 Ola Street, Itire, Surulere, Lagos. Phone +234 703 808 8610. Email info@adedaraolaandco.com." },
       { property: "og:title", content: "Contact Adedara Ola & Co." },
       { property: "og:description", content: "Get in touch with our real estate development team in Lagos." },
-      { property: "og:url", content: "/contact" },
+      { property: "og:url", content: "https://adedaraolaandco.com/contact" },
     ],
-    links: [{ rel: "canonical", href: "/contact" }],
+    links: [{ rel: "canonical", href: "https://adedaraolaandco.com/contact" }],
   }),
   component: ContactPage,
 });

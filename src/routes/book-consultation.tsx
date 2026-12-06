@@ -13,7 +13,7 @@ export const Route = createFileRoute("/book-consultation")({
                     "Schedule a consultation with Adedara Ola & Co. to discuss your real estate project, investment, property acquisition, or development plans.",
             },
         ],
-        links: [{ rel: "canonical", href: "/book-consultation" }],
+        links: [{ rel: "canonical", href: "https://adedaraolaandco.com/book-consultation" }],
     }),
     component: BookConsultationPage,
 });

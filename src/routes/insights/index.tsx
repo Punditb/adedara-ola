@@ -16,9 +16,9 @@ export const Route = createFileRoute("/insights/")({
           "Clear, practical guides for landowners and investors in Lagos: land documents, building approvals, construction costs and property returns.",
       },
       { property: "og:title", content: "Insights | Adedara Ola & Co." },
-      { property: "og:url", content: "/insights" },
+      { property: "og:url", content: "https://adedaraolaandco.com/insights" },
     ],
-    links: [{ rel: "canonical", href: "/insights" }],
+    links: [{ rel: "canonical", href: "https://adedaraolaandco.com/insights" }],
   }),
   component: InsightsPage,
 });

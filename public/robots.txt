@@ -1,2 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /associates/stage-2
+
+Sitemap: https://adedaraolaandco.com/sitemap.xml
