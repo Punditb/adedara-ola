@@ -92,6 +92,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:image", content: "https://adedaraolaandco.com/og-default.jpg" },
       { name: "theme-color", content: "#0B2D5B" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "google-site-verification", content: "L0AFFoBZTtV6qYpgpRNkhbUS4FtxIcczMOEFxVVKLO0" },
     ],
     links: [
       { rel: "icon", type: "image/png", href: "/favicon.png" },
