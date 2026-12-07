@@ -3,6 +3,7 @@ import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { WhatsAppFloat } from "./WhatsAppFloat";
 import { useEffect, useRef } from "react";
+import { CookieBanner } from "@/components/site/CookieBanner";
 
 export function SiteLayout({ children }: { children: React.ReactNode }) {
   const mainRef = useRef<HTMLElement | null>(null);
@@ -62,6 +63,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
       <main ref={mainRef}>{children}</main>
       <Footer />
       <WhatsAppFloat />
+      <CookieBanner />
     </div>
   );
 }

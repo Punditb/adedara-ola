@@ -34,6 +34,7 @@ const SECTIONS: LegalSection[] = [
       "Associate applications: the details you give in Stage 1 and Stage 2, which can include your name, contact details, address, gender (if you choose to give it), qualifications, registration details, experience, portfolio links, fees and working terms, referee details, any professional discipline you disclose, and any documents you upload. We use them to assess your application, verify your details, contact you and, if you are admitted, manage your place on the platform.",
       "Messages by email or WhatsApp: your contact details and what you tell us, so that we can reply.",
       "Technical data: like most websites, our hosting provider records standard technical information such as your IP address, browser type and the pages requested. We use it to keep the site secure and working.",
+      "Analytics data (only if you accept analytics cookies): the pages you visit, the type of device and browser you use, and your approximate location, collected by Google Analytics. We use it to understand how our site is used and to improve it.",
     ],
   },
   {
@@ -58,6 +59,7 @@ const SECTIONS: LegalSection[] = [
       "ImprovMX and Google (Gmail) receive, forward and send our company email.",
       "Cal.com runs our consultation booking calendar.",
       "Google (Maps and YouTube) and WhatsApp provide the map, videos and chat button on our site.",
+      "Google Analytics, only if you accept analytics cookies, shows us how visitors use our site.",
       "Within our company, people who have access to our enquiry and application records can see them. We may also share data with professional advisers, or with authorities where the law requires it.",
     ],
   },
@@ -76,6 +78,7 @@ const SECTIONS: LegalSection[] = [
       "Associate applications where you are invited to Stage 2 but do not complete it: deleted 30 days after the invitation.",
       "Associates who are admitted: for as long as you remain on the platform, and for a limited period afterwards for record-keeping.",
       "Uploaded documents are deleted together with the application they belong to.",
+      "Analytics data: kept for 14 months, then deleted automatically.",
     ],
     paragraphs: [
       "We may keep information for longer where the law requires it, or where we need it to deal with a dispute.",
@@ -109,9 +112,9 @@ const SECTIONS: LegalSection[] = [
   {
     heading: "Cookies and embedded content",
     paragraphs: [
-      "Our website does not currently use analytics, advertising or tracking cookies.",
+      "With your consent, we use Google Analytics to understand how visitors use our site, for example which pages are read and how people find us. Analytics only starts if you choose Accept on our cookie banner, and you can change your choice at any time using Cookie settings at the bottom of any page. We do not use advertising cookies.",
       "Some content on our site comes from other companies and may set its own cookies or collect data when it loads or when you use it: the map on our Contact page (Google Maps), the booking calendar (Cal.com) and project videos (YouTube, which loads only when you press play). Please see those companies’ own privacy policies.",
-      "If we add analytics tools in future, we will update this page and ask for your consent where the law requires it.",
+      "If we add other analytics tools in future, we will update this page and ask for your consent where the law requires it.",
     ],
   },
   {
@@ -140,7 +143,7 @@ function PrivacyPage() {
       eyebrow="Legal"
       title="Privacy Policy"
       intro="How we collect, use and protect your personal data."
-      updated="14 November 2026"
+      updated="7 December 2026"
       sections={SECTIONS}
     />
   );
