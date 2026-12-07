@@ -21,6 +21,7 @@ import { Route as PropertiesRouteImport } from './routes/properties'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminEditRouteImport } from './routes/admin/edit'
 import { Route as AssociatesIndexRouteImport } from './routes/associates/index'
 import { Route as AssociatesStage2RouteImport } from './routes/associates/stage-2'
 import { Route as InsightsIndexRouteImport } from './routes/insights/index'
@@ -88,6 +89,11 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/admin/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminEditRoute = AdminEditRouteImport.update({
+  id: '/admin/edit',
+  path: '/admin/edit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AssociatesIndexRoute = AssociatesIndexRouteImport.update({
   id: '/associates/',
   path: '/associates/',
@@ -131,6 +137,7 @@ export interface FileRoutesByFullPath {
   '/properties': typeof PropertiesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/admin/edit': typeof AdminEditRoute
   '/associates/stage-2': typeof AssociatesStage2Route
   '/insights/$slug': typeof InsightsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
@@ -150,6 +157,7 @@ export interface FileRoutesByTo {
   '/properties': typeof PropertiesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/admin/edit': typeof AdminEditRoute
   '/associates/stage-2': typeof AssociatesStage2Route
   '/insights/$slug': typeof InsightsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
@@ -171,6 +179,7 @@ export interface FileRoutesById {
   '/properties': typeof PropertiesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/admin/edit': typeof AdminEditRoute
   '/associates/stage-2': typeof AssociatesStage2Route
   '/insights/$slug': typeof InsightsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
@@ -193,6 +202,7 @@ export interface FileRouteTypes {
     | '/properties'
     | '/sitemap.xml'
     | '/terms'
+    | '/admin/edit'
     | '/associates/stage-2'
     | '/insights/$slug'
     | '/services/$slug'
@@ -212,6 +222,7 @@ export interface FileRouteTypes {
     | '/properties'
     | '/sitemap.xml'
     | '/terms'
+    | '/admin/edit'
     | '/associates/stage-2'
     | '/insights/$slug'
     | '/services/$slug'
@@ -232,6 +243,7 @@ export interface FileRouteTypes {
     | '/properties'
     | '/sitemap.xml'
     | '/terms'
+    | '/admin/edit'
     | '/associates/stage-2'
     | '/insights/$slug'
     | '/services/$slug'
@@ -253,6 +265,7 @@ export interface RootRouteChildren {
   PropertiesRoute: typeof PropertiesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  AdminEditRoute: typeof AdminEditRoute
   AssociatesStage2Route: typeof AssociatesStage2Route
   ServicesSlugRoute: typeof ServicesSlugRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -346,6 +359,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/edit': {
+      id: '/admin/edit'
+      path: '/admin/edit'
+      fullPath: '/admin/edit'
+      preLoaderRoute: typeof AdminEditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/associates/': {
       id: '/associates/'
       path: '/associates'
@@ -417,6 +437,7 @@ const rootRouteChildren: RootRouteChildren = {
   PropertiesRoute: PropertiesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  AdminEditRoute: AdminEditRoute,
   AssociatesStage2Route: AssociatesStage2Route,
   ServicesSlugRoute: ServicesSlugRoute,
   AdminIndexRoute: AdminIndexRoute,

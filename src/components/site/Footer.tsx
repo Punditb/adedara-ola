@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Mail, Phone, MapPin } from "lucide-react";
 import logoWhite from "@/assets/logo-white.png";
 import { PAGE_VISIBLE } from "@/lib/site-config";
+import { analyticsAvailable, clearChoice } from "@/lib/analytics";
 
 export function Footer() {
 
@@ -151,6 +152,11 @@ export function Footer() {
           <div className="flex gap-6">
             <Link to="/privacy" className="hover:text-white">Privacy Policy</Link>
             <Link to="/terms" className="hover:text-white">Terms of Use</Link>
+            {analyticsAvailable && (
+              <button type="button" onClick={clearChoice} className="hover:text-white">
+                Cookie settings
+              </button>
+            )}
           </div>
         </div>
       </div>
