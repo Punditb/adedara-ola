@@ -43,8 +43,8 @@ export function CookieBanner() {
     >
       <p className="font-display font-semibold text-navy">Can we use analytics cookies?</p>
       <p className="mt-2 text-sm leading-relaxed text-secondary">
-        We use Google Analytics to see which pages are read, so we can improve this site. It only starts if you
-        accept. You can change your mind at any time. Read our{" "}
+        We use cookies to understand how people use this site, so we can improve it and give you a better experience. The
+        site works fine without them, they only start if you accept, and you can change your mind at any time. Read our{" "}
         <a href="/privacy#section-10" className="font-semibold text-primary underline">
           Privacy Policy
         </a>
