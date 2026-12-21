@@ -4,6 +4,7 @@ import { Mail, Phone, MapPin } from "lucide-react";
 import logoWhite from "@/assets/logo-white.png";
 import { PAGE_VISIBLE } from "@/lib/site-config";
 import { analyticsAvailable, clearChoice } from "@/lib/analytics";
+import { InstagramIcon, TikTokIcon } from "@/components/site/SocialIcons";
 
 export function Footer() {
 
@@ -64,17 +65,19 @@ export function Footer() {
               href="https://www.instagram.com/adedaraolaandco1"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-md border border-white/15 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-sky-soft hover:text-navy"
+              aria-label="Adedara Ola & Co. on Instagram"
+              className="flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-white/80 transition-colors hover:border-sky-soft hover:bg-sky-soft hover:text-navy"
             >
-              Instagram
+              <InstagramIcon className="h-5 w-5" />
             </a>
             <a
               href="https://www.tiktok.com/@adedara.ola.co.rea"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-md border border-white/15 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-sky-soft hover:text-navy"
+              aria-label="Adedara Ola & Co. on TikTok"
+              className="flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-white/80 transition-colors hover:border-sky-soft hover:bg-sky-soft hover:text-navy"
             >
-              TikTok
+              <TikTokIcon className="h-5 w-5" />
             </a>
           </div>
           <form className="mt-6 flex gap-2 max-w-sm" onSubmit={handleSubscribe}>
